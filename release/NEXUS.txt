@@ -1,4 +1,4 @@
-=== NAME ===
+﻿=== NAME ===
 Corner Shops
 
 === SHORT DESCRIPTION (summary) ===
@@ -8,9 +8,12 @@ The hotel and motel keepers sell everyday supplies: food, drinks, can openers, m
 Gameplay (or Miscellaneous)
 
 === FILE DESCRIPTION ===
-Obenseuer-CornerShops-v0.2.0.rar : Corner Shops 0.2.0 for BepInEx 6. Extract into the Obenseuer folder.
+Obenseuer-CornerShops-v0.2.1.rar : Corner Shops 0.2.1 for BepInEx 6. Extract into the Obenseuer folder.
 
 === CHANGELOG (Nexus "Changelogs" tab) ===
+0.2.1
+- Fixed: the vendors sold some drinks as loose liquid (no can or bottle), which could be drunk forever. They now sell cans, bottles and cartons. Any you already bought stays in your inventory: drop it.
+
 0.2.0
 - The shops are saved: what's on the shelf (including what you sold them), their cash and the restock day are kept in your save. A new game or another character gets its own shops.
 - Sort button on the shop screen. With Sort By installed it uses your chosen order (the button shows it).
