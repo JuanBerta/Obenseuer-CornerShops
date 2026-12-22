@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Fixed: the vendors sold some drinks as loose liquid (no can or bottle), which could be drunk forever. They now sell cans, bottles and cartons, and loose liquid already on their shelves is removed. Any you already bought stays in your inventory: drop it.
+
 ## 0.2.0
 - Shop stock, vendor cash and restock day are saved with your game (per character).
 - Sort button on the shop screen (uses Sort By's order when installed).

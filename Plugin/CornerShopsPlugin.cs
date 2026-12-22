@@ -22,7 +22,7 @@ namespace CornerShopsMod
 	public class CornerShopsPlugin : BaseUnityPlugin
 	{
 		public const string Guid = "com.juanberta.obenseuer.cornershops";
-		public const string Version = "0.2.0";
+		public const string Version = "0.2.1";
 
 		internal static ManualLogSource Log;
 		internal static CornerShopsPlugin Instance;
@@ -42,7 +42,7 @@ namespace CornerShopsMod
 			"Can of Tomato Soup:4, Canned Peas:3, Can of Peaches:3, Lenkki Sausages:4, Lies Potato Chips:5, Carl Fatler Chocolate Bar:5, " +
 			"Pluto Candy Bar:5, " +
 			// drinks
-			"Moca-Cola Can:6, Splurt Soda:6, Fail Soda:6, Ice Tea:4, Milk:3, " +
+			"Moca-Cola Can:6, Splurt Can:6, Fail Can:6, Ice Tea:4, Milk:3, " +
 			// utility
 			"Can Opener:2, Matchbox:5, Lighter:2, Tiny Candle:5, Batteries AA:4, Batteries D:4, Toilet Paper:6, Bar Soap:3, " +
 			"Bandage:3, Painkillers:2, Duct Tape:2, Glue:2, " +
@@ -314,11 +314,22 @@ namespace CornerShopsMod
 			return list;
 		}
 
+		// Only things you can hold. The game also has an "item" for each liquid ("Splurt Soda" is what's inside
+		// a bottle); sold on its own it has no container, and drinking it never uses it up.
 		private static Item FindItem(string title)
 		{
 			if (ItemDatabase.instance == null) return null;
+			// Names used by the old default list, still in existing config files.
+			if (string.Equals(title, "Splurt Soda", StringComparison.OrdinalIgnoreCase)) title = "Splurt Can";
+			else if (string.Equals(title, "Fail Soda", StringComparison.OrdinalIgnoreCase)) title = "Fail Can";
 			List<Item> found = ItemDatabase.instance.FindByString(title);
-			return found.FirstOrDefault(i => string.Equals(i.Title, title, StringComparison.OrdinalIgnoreCase));
+			// Some names are both a liquid and a bottle or carton ("Milk", "Ice Tea"): take the one that isn't liquid.
+			return found.FirstOrDefault(i => string.Equals(i.Title, title, StringComparison.OrdinalIgnoreCase) && !IsBareLiquid(i));
+		}
+
+		internal static bool IsBareLiquid(Item item)
+		{
+			return item != null && item.Categories != null && item.Categories.Contains("Liquid");
 		}
 
 		// The day's stock: the shelf is cleared (what you sold them goes too, like the game's shops at restock)

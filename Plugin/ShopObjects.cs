@@ -83,6 +83,15 @@ namespace CornerShopsMod
 				if (storageSlots[i] == null) storageSlots[i] = new StorageSlot();
 				var sc = new SlotController { itemStack = storageSlots[i] };
 				try { sc.itemStack.SetItemReference(); } catch (Exception) { }
+				// Stock saved by 0.2.0 can hold loose liquids: take them off the shelf.
+				var st = storageSlots[i];
+				if (st.itemId >= 0 && st.itemReference != null && CornerShopsPlugin.IsBareLiquid(st.itemReference.Item))
+				{
+					st.itemId = -1;
+					st.itemAmount = 0;
+					st.Meta = null;
+					st.itemReference = null;
+				}
 				Slots[i] = sc;
 			}
 			for (int i = 0; i < Slots.Length; i++) Slots[i].Siblings = Slots;
